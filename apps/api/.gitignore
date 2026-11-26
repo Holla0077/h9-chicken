@@ -1,0 +1,6 @@
+dev.db
+dev.db-journal
+dev.db-shm
+dev.db-wal
+data/h9-data.json
+.env

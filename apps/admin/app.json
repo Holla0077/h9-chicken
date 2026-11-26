@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "H9 Admin",
+    "slug": "h9-admin",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "icon": "./assets/h9-logo.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/h9-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b0b0d"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/h9-logo.png",
+        "backgroundColor": "#0b0b0d"
+      }
+    }
+  }
+}

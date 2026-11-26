@@ -1,0 +1,17 @@
+{
+  "name": "h9-chicken-platform",
+  "version": "0.3.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace @h9/customer",
+    "customer": "npm run start --workspace @h9/customer",
+    "workers": "npm run start --workspace @h9/workers",
+    "admin": "npm run start --workspace @h9/admin",
+    "api": "npm run dev --workspace @h9/api",
+    "seed:admin": "npm run seed --workspace @h9/api"
+  }
+}

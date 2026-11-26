@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>H9 Chicken Ordering</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand-mark" type="button" data-view="home" aria-label="Go home">
+          <span>H9</span>
+        </button>
+        <div>
+          <p class="eyebrow">Premium fried chicken</p>
+          <h1>H9 Chicken</h1>
+        </div>
+        <button class="icon-button cart-button" type="button" data-view="cart" aria-label="Open cart">
+          <span class="cart-count" id="cartCount">0</span>
+          Bag
+        </button>
+      </header>
+
+      <main>
+        <section class="view active" id="homeView" aria-labelledby="homeTitle">
+          <div class="hero">
+            <img src="assets/h9-chicken-hero.png" alt="Crispy fried chicken meal with fries and dipping sauce" />
+            <div class="hero-copy">
+              <p class="eyebrow">Fresh, crispy, fast</p>
+              <h2 id="homeTitle">Hot chicken made for now.</h2>
+              <p>Order H9 favorites for delivery or pickup with simple checkout and real-time staff updates.</p>
+              <button class="primary-button" type="button" data-scroll-menu>Start order</button>
+            </div>
+          </div>
+
+          <div class="quick-stats">
+            <span>Open today</span>
+            <span>25-35 min</span>
+            <span>Pickup available</span>
+          </div>
+
+          <section class="menu-section" id="menuSection">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Menu</p>
+                <h2>Choose a category</h2>
+              </div>
+              <button class="ghost-button" type="button" data-view="admin">Staff</button>
+            </div>
+
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories"></div>
+            <div class="product-grid" id="productGrid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="detailView" aria-labelledby="detailTitle">
+          <button class="back-button" type="button" data-view="home">Back to menu</button>
+          <article class="detail-panel">
+            <img id="detailImage" src="assets/h9-chicken-hero.png" alt="" />
+            <div class="detail-content">
+              <p class="eyebrow" id="detailCategory"></p>
+              <h2 id="detailTitle"></h2>
+              <p id="detailDescription"></p>
+              <div class="detail-meta">
+                <span id="detailPrice"></span>
+                <span id="detailTime"></span>
+              </div>
+              <div class="quantity-control" aria-label="Quantity">
+                <button type="button" data-qty="-1">-</button>
+                <strong id="detailQty">1</strong>
+                <button type="button" data-qty="1">+</button>
+              </div>
+              <button class="primary-button wide" type="button" id="addToCartButton">Add to bag</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="cartView" aria-labelledby="cartTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Your order</p>
+              <h2 id="cartTitle">Bag</h2>
+            </div>
+            <button class="ghost-button" type="button" data-view="home">Add more</button>
+          </div>
+          <div id="cartItems" class="cart-items"></div>
+          <div class="total-panel">
+            <div><span>Subtotal</span><strong id="subtotalAmount">GHS 0.00</strong></div>
+            <div><span>Service</span><strong id="serviceAmount">GHS 0.00</strong></div>
+            <div class="grand-total"><span>Total</span><strong id="totalAmount">GHS 0.00</strong></div>
+          </div>
+          <button class="primary-button wide" type="button" id="checkoutButton">Continue to checkout</button>
+        </section>
+
+        <section class="view" id="checkoutView" aria-labelledby="checkoutTitle">
+          <button class="back-button" type="button" data-view="cart">Back to bag</button>
+          <form class="checkout-form" id="checkoutForm">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Checkout</p>
+                <h2 id="checkoutTitle">Where should we send it?</h2>
+              </div>
+            </div>
+
+            <label>
+              Customer name
+              <input name="name" type="text" placeholder="Enter full name" required />
+            </label>
+            <label>
+              Phone number
+              <input name="phone" type="tel" placeholder="Enter phone number" required />
+            </label>
+
+            <fieldset>
+              <legend>Order type</legend>
+              <div class="choice-row">
+                <label><input type="radio" name="fulfillment" value="Delivery" checked /> Delivery</label>
+                <label><input type="radio" name="fulfillment" value="Pickup" /> Pickup</label>
+              </div>
+            </fieldset>
+
+            <label>
+              Location or pickup note
+              <textarea name="location" rows="3" placeholder="Enter delivery address, landmark, or pickup note" required></textarea>
+            </label>
+
+            <fieldset>
+              <legend>Payment method</legend>
+              <div class="payment-options">
+                <label>
+                  <input type="radio" name="payment" value="Cash on delivery" checked />
+                  <span>
+                    <strong>Cash on delivery</strong>
+                    <small>Pay staff when your order arrives.</small>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="payment" value="Manual mobile money" />
+                  <span>
+                    <strong>Manual mobile money</strong>
+                    <small>Send payment to +233 55 900 9000, then show confirmation.</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="primary-button wide" type="submit">Place order</button>
+          </form>
+        </section>
+
+        <section class="view" id="confirmationView" aria-labelledby="confirmationTitle">
+          <div class="confirmation-card">
+            <span class="success-ring">H9</span>
+            <p class="eyebrow">Order received</p>
+            <h2 id="confirmationTitle">We are on it.</h2>
+            <p id="confirmationMessage"></p>
+            <div class="confirmation-actions">
+              <button class="primary-button" type="button" data-view="home">Order again</button>
+              <button class="ghost-button" type="button" data-view="admin">View in admin</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="adminView" aria-labelledby="adminTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Restaurant staff</p>
+              <h2 id="adminTitle">Admin dashboard</h2>
+            </div>
+            <button class="ghost-button" type="button" data-view="home">Menu</button>
+          </div>
+          <div class="status-filter" id="statusFilter" aria-label="Filter orders"></div>
+          <div class="admin-orders" id="adminOrders"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button type="button" data-view="home">Menu</button>
+      <button type="button" data-view="cart">Bag</button>
+      <button type="button" data-view="admin">Admin</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

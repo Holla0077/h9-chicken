@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "H9 Chicken",
+    "slug": "h9-chicken",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/h9-logo.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/h9-logo.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#0b0b0d"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "H9 Chicken needs your precise location to confirm the delivery pin and track your rider."
+      }
+    },
+    "android": {
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/h9-logo.png",
+        "backgroundColor": "#0b0b0d"
+      }
+    },
+    "web": {
+      "favicon": "./assets/h9-logo.png"
+    }
+  }
+}
